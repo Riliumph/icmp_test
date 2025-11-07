@@ -1,0 +1,35 @@
+services:
+  device_a:
+    build:
+      context: ./
+      dockerfile: dockerfile
+    hostname: device-a
+    stdin_open: true # -i
+    tty: true # -t
+    networks:
+      wired_nw:
+        ipv4_address: 1.0.0.11
+      wireless_nw:
+        ipv4_address: 2.0.0.11
+
+  device_b:
+    build:
+      context: ./
+      dockerfile: dockerfile
+    hostname: device-b
+    stdin_open: true # -i
+    tty: true # -t
+    networks:
+      wireless_nw:
+        ipv4_address: 2.0.0.12
+
+networks:
+  wired_nw:
+     ipam:
+      config:
+        - subnet: 1.0.0.0/16
+
+  wireless_nw:
+    ipam:
+      config:
+        - subnet: 2.0.0.0/16
